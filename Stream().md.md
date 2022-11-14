@@ -1,6 +1,6 @@
 # Streams
 ## Map and Collect 
-```Java
+```java
 this.clientEntityMap.entrySet()
         .stream()
         .collect(Collectors.toMap(Map.Entry::getKey, entry-> entry
@@ -14,4 +14,12 @@ this.clientEntityMap.entrySet()
                 })
                 .collect(Collectors.toList())
         ));
+```
+
+## ConcurrentHashMap and LinkedList
+```java
+return this.clientEntityMap.entrySet()
+                    .stream()
+                    .map(entry -> Map.entry(entry.getKey(), entry.getValue().stream().map(ClientEntityDetails::toMap).collect(Collectors.toCollection(LinkedList::new))))
+                    .collect(Collectors.toConcurrentMap(Map.Entry::getKey, Map.Entry::getValue, (a, b)-> b, ConcurrentHashMap::new));
 ```
