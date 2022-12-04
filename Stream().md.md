@@ -23,3 +23,10 @@ return this.clientEntityMap.entrySet()
                     .map(entry -> Map.entry(entry.getKey(), entry.getValue().stream().map(ClientEntityDetails::toMap).collect(Collectors.toCollection(LinkedList::new))))
                     .collect(Collectors.toConcurrentMap(Map.Entry::getKey, Map.Entry::getValue, (a, b)-> b, ConcurrentHashMap::new));
 ```
+
+## Map to String
+```java
+map.keySet().stream()
+                .map(key -> key + "=" + map.get(key))
+                .collect(Collectors.joining(", ", "{", "}")));
+```
