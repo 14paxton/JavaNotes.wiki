@@ -70,6 +70,11 @@ public Map<String, String> getMap() {
 
 
 ### use json type class
+> in build.gradle
+```groovy
+implementation("com.vladmihalcea:hibernate-types-52:2.21.1")
+```
+
 ```java
 @TypeDefs({
         @org.hibernate.annotations.TypeDef(name = "JSON", typeClass = JsonBlobType.class),
