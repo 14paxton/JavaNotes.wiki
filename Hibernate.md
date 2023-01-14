@@ -134,3 +134,23 @@ public class User extends AbstractEntity{
 }
 ```
 
+### use custom map
+```java
+public class Location implements Serializable {
+ 
+    private String country;
+ 
+    private String city;
+ 
+    //Getters and setters omitted for brevity
+ 
+    @Override
+    public String toString() {
+        return "Location{" +
+                "country='" + country + ''' +
+                ", city='" + city + ''' +
+                '}';
+    }
+}
+```
+
