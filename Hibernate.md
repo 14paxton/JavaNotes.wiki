@@ -1,4 +1,14 @@
 # Hibernate
+## Accessing
+```
+- If you use field-based access, your JPA implementation uses reflection to read or write your entity attributes directly. It also expects 
+   that you place your mapping annotations on your entity attributes.
+
+- If you use property-based access, you need to annotate the getter methods of your entity attributes with the required mapping annotations. 
+    Your JPA implementation then calls the getter and setter methods to access your entity attributes.
+```
+
+
 ## Collections
 
 > The persistent collections injected by Hibernate behave like ArrayList, HashSet, TreeSet, HashMap or TreeMap, depending on the interface type.
