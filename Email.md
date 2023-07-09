@@ -46,10 +46,6 @@ This is the body of the email. is the body of the email
 # [Using GCP App Enging](https://cloud.google.com/appengine/docs/legacy/standard/java/mail/sending-mail-with-mail-api)
 
 
----
-
-# [Through Gmail Server](https://developers.google.com/gmail/api/guides/sending)
-
 ```To send an email using Java and Google Cloud Platform, you can use the following steps:```
 
 ```Create a Google Cloud Platform project and enable the Cloud Messaging API.
@@ -87,6 +83,11 @@ public class EmailSender implements GoogleCloudMessaging.MessageSender {
 EmailSender sender = new EmailSender();
 sender.sendMessage("to@example.com", "Subject", "Body");```
 
+
+
+---
+
+# [Through Gmail Server](https://developers.google.com/gmail/api/guides/sending)
 
 ## To send an email using Google App Script, you can use the following code:
 
