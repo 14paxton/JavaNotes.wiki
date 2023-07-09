@@ -31,7 +31,7 @@ public class SendEmail {
 }
 ```
 
-> where:
+>  where:
 
 from@example.com is the sender's email address
 
@@ -46,11 +46,13 @@ This is the body of the email. is the body of the email
 # [Using GCP App Enging](https://cloud.google.com/appengine/docs/legacy/standard/java/mail/sending-mail-with-mail-api)
 
 
-```To send an email using Java and Google Cloud Platform, you can use the following steps:```
+`To send an email using Java and Google Cloud Platform, you can use the following steps:`
 
-```Create a Google Cloud Platform project and enable the Cloud Messaging API.
+```
+Create a Google Cloud Platform project and enable the Cloud Messaging API.
 Create a service account and download its JSON key file.
-Create a Java project and add the following dependencies to your pom.xml file:```
+Create a Java project and add the following dependencies to your pom.xml file:
+```
 
 ```xml
 <dependency>
@@ -60,7 +62,9 @@ Create a Java project and add the following dependencies to your pom.xml file:``
 </dependency>
 ```
 
-```Create a Java class that implements the GoogleCloudMessaging.MessageSender interface. The following is an example of a class that sends an email message:```
+```
+Create a Java class that implements the GoogleCloudMessaging.MessageSender interface. The following is an example of a class that sends an email message:
+```
 
 ```java
 public class EmailSender implements GoogleCloudMessaging.MessageSender {
@@ -79,11 +83,11 @@ public class EmailSender implements GoogleCloudMessaging.MessageSender {
 }
 ```
 
-```In your main method, create an instance of the EmailSender class and call the sendMessage() method to send the email message.
+```
+In your main method, create an instance of the EmailSender class and call the sendMessage() method to send the email message.
 EmailSender sender = new EmailSender();
-sender.sendMessage("to@example.com", "Subject", "Body");```
-
-
+sender.sendMessage("to@example.com", "Subject", "Body");
+```
 
 ---
 
@@ -99,7 +103,7 @@ function sendEmail(to, subject, body) {
   mail.setTo(to);
   mail.send();
 }
-
+```
 
 
 ```java
