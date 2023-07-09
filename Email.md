@@ -33,13 +33,50 @@ public class SendEmail {
 
 >  where:
 
-from@example.com is the sender's email address
+`from@example.com` is the sender's email address
 
-to@example.com is the recipient's email address
+`to@example.com` is the recipient's email address
 
 This is a test email is the subject of the email
 
 This is the body of the email. is the body of the email
+
+---
+
+# Google Cloud Function
+
+```java
+import com.google.cloud.functions.Context;
+import com.google.cloud.functions.HttpFunction;
+import com.google.cloud.functions.HttpRequest;
+import com.google.cloud.functions.HttpResponse;
+import com.google.cloud.functions.Mail;
+
+public class SendEmailFunction implements HttpFunction {
+
+  @Override
+  public void call(HttpRequest request, HttpResponse response, Context context) {
+    // Get the email address from the request body.
+    String emailAddress = request.getBody();
+
+    // Create a new Mail object.
+    Mail mail = new Mail();
+
+    // Set the email address to send the email to.
+    mail.setFrom("from@example.com");
+    mail.setTo(emailAddress);
+    mail.setSubject("This is a test email.");
+    mail.setBody("This is the body of the email.");
+
+    // Send the email.
+    mail.send();
+
+    // Respond with a success message.
+    response.setStatusCode(200);
+    response.setBody("Email sent successfully.");
+  }
+}
+```
 
 ---
 
