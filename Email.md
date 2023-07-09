@@ -34,8 +34,11 @@ public class SendEmail {
 > where:
 
 from@example.com is the sender's email address
+
 to@example.com is the recipient's email address
-This is a test email is the subject of the email`
+
+This is a test email is the subject of the email
+
 This is the body of the email. is the body of the email
 
 ---
