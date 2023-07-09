@@ -43,7 +43,63 @@ This is the body of the email. is the body of the email
 
 ---
 
-# Through Gmail Server
+# [Using GCP App Enging](https://cloud.google.com/appengine/docs/legacy/standard/java/mail/sending-mail-with-mail-api)
+
+
+---
+
+# [Through Gmail Server](https://developers.google.com/gmail/api/guides/sending)
+
+```To send an email using Java and Google Cloud Platform, you can use the following steps:```
+
+```Create a Google Cloud Platform project and enable the Cloud Messaging API.
+Create a service account and download its JSON key file.
+Create a Java project and add the following dependencies to your pom.xml file:```
+
+```xml
+<dependency>
+  <groupId>com.google.cloud</groupId>
+  <artifactId>google-cloud-messaging</artifactId>
+  <version>1.2.0</version>
+</dependency>
+```
+
+```Create a Java class that implements the GoogleCloudMessaging.MessageSender interface. The following is an example of a class that sends an email message:```
+
+```java
+public class EmailSender implements GoogleCloudMessaging.MessageSender {
+
+  @Override
+  public void sendMessage(String toAddress, String subject, String body) {
+    // Create a Cloud Messaging message.
+    GoogleCloudMessaging.Message message = new GoogleCloudMessaging.Message();
+    message.setTo(toAddress);
+    message.setSubject(subject);
+    message.setBody(body);
+
+    // Send the message.
+    GoogleCloudMessaging.send(message);
+  }
+}
+```
+
+```In your main method, create an instance of the EmailSender class and call the sendMessage() method to send the email message.
+EmailSender sender = new EmailSender();
+sender.sendMessage("to@example.com", "Subject", "Body");```
+
+
+## To send an email using Google App Script, you can use the following code:
+
+```java
+function sendEmail(to, subject, body) {
+  var mail = GmailApp.createEmail();
+  mail.setSubject(subject);
+  mail.setBody(body);
+  mail.setTo(to);
+  mail.send();
+}
+
+
 
 ```java
 package org.Test19;
