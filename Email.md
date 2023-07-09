@@ -1,3 +1,45 @@
+# JavaMail API
+
+```java
+import javax.mail.*;
+import javax.mail.internet.*;
+
+public class SendEmail {
+
+    public static void main(String[] args) throws Exception {
+
+        // Create a new MimeMessage object
+        MimeMessage message = new MimeMessage(Session.getDefaultInstance(System.getProperties()));
+
+        // Set the sender's email address
+        message.setFrom(new InternetAddress("from@example.com"));
+
+        // Set the recipient's email address
+        message.setRecipient(Message.RecipientType.TO, new InternetAddress("to@example.com"));
+
+        // Set the subject of the email
+        message.setSubject("This is a test email");
+
+        // Set the body of the email
+        message.setText("This is the body of the email.");
+
+        // Send the email
+        Transport.send(message);
+
+    }
+
+}
+```
+
+> where:
+
+`from@example.com is the sender's email address`
+`to@example.com is the recipient's email address`
+`This is a test email is the subject of the email`
+`This is the body of the email. is the body of the email`
+
+---
+
 # Through Gmail Server
 
 ```java
