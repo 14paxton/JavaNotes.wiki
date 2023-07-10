@@ -43,6 +43,121 @@ This is the body of the email. is the body of the email
 
 ---
 
+# Spring
+
+## **2. Project Setup and Dependency**[](https://www.baeldung.com/java-email#project-setup-and-dependency)
+
+For this article, we'll be using a simple Maven-based project with a dependency on [Angus Mail](https://eclipse-ee4j.github.io/angus-mail/). This is the Eclipse implementation of the [Jakarta Mail API](https://github.com/jakartaee/mail-api) specification:
+
+```xml
+<dependency>
+    <groupId>org.eclipse.angus</groupId>
+    <artifactId>angus-mail</artifactId>
+    <version>2.0.1</version>
+</dependency>
+```
+
+The latest version can be found [here](https://mvnrepository.com/artifact/org.eclipse.angus/angus-mail).
+
+## **3. Sending a Plain Text and an HTML Email**[](https://www.baeldung.com/java-email#sending-a-plain-text-and-an-html-email)
+
+First, we need to configure the library with our email service provider's credentials. Then we'll create a _Session_ that'll be used in constructing our message for sending.
+
+The configuration is via a Java _Properties_ object:
+
+```java
+Properties prop = new Properties();
+prop.put("mail.smtp.auth", true);
+prop.put("mail.smtp.starttls.enable", "true");
+prop.put("mail.smtp.host", "smtp.mailtrap.io");
+prop.put("mail.smtp.port", "25");
+prop.put("mail.smtp.ssl.trust", "smtp.mailtrap.io");
+```
+
+In the properties configuration above, we configured the email host as Mailtrap and used the port provided by the service as well.
+
+Now let's create a session with our username and password:
+
+```java
+Session session = Session.getInstance(prop, new Authenticator() {
+    @Override
+    protected PasswordAuthentication getPasswordAuthentication() {
+        return new PasswordAuthentication(username, password);
+    }
+});
+```
+
+The username and password are given by the mail service provider alongside the host and port parameters.
+
+Now that we have a mail _Session_ object, let's create a _Mime__Message_ for sending:
+
+```java
+Message message = new MimeMessage(session);
+message.setFrom(new InternetAddress("from@gmail.com"));
+message.setRecipients(
+  Message.RecipientType.TO, InternetAddress.parse("to@gmail.com"));
+message.setSubject("Mail Subject");
+
+String msg = "This is my first email using JavaMailer";
+
+MimeBodyPart mimeBodyPart = new MimeBodyPart();
+mimeBodyPart.setContent(msg, "text/html; charset=utf-8");
+
+Multipart multipart = new MimeMultipart();
+multipart.addBodyPart(mimeBodyPart);
+
+message.setContent(multipart);
+
+Transport.send(message);
+```
+
+In the snippet above, we first created a _message_ instance with the necessary properties — to, from and subject. This is followed by a _mimeBodyPart_ that has an encoding of _text/html_ since our message is styled in HTML.
+
+Next, we created an instance of _MimeMultipart_ object that we can use to wrap the _mimeBodyPart_ we created.
+
+Finally, we set the _multipart_ object as the content of our _message_ and used the _send()_ of _Transport_ object to do the mail sending.
+
+**So, we can say that the _mimeBodyPart_ is contained in the _multipart_ that is contained in the _message_. This way, a _multipart_ can contain more than one _mimeBodyPart_.**
+
+This is going to be the focus of the next section.
+
+## **4. Sending Email With an Attachment**[](https://www.baeldung.com/java-email#sending-email-with-an-attachment)
+
+Next, to send an attachment, we only need to create another _MimeBodyPart_ and attach the file(s) to it:
+
+```java
+MimeBodyPart attachmentBodyPart = new MimeBodyPart();
+attachmentBodyPart.attachFile(new File("path/to/file"));
+```
+
+We can then add the new body part to the _MimeMultipart_ object we created earlier:
+
+```java
+multipart.addBodyPart(attachmentBodyPart);
+```
+
+**That's all we need to do.**
+
+**Once again, we set the _multipart_ instance as the content of the _message_ object, and finally we'll use the _send()_ to do the mail sending.**
+
+## **5. Formatting Email Text**[](https://www.baeldung.com/java-email#formatting-email-text)
+
+To format and style our email text, we can use HTML and CSS tags.
+
+For example, if we want our text to be bold, we will implement the _<b>_ tag. For coloring the text, we can use the _style_ tag. **We can also combine HTML tags with CSS tags if we want to have additional properties, such as bold.**
+
+Let's create a _String_ containing bold-red text:
+
+```java
+
+	String msgStyled = "This is my <b style='color:red;'>bold-red email</b> using JavaMailer";
+
+```
+
+This _String_ will hold our styled text to be sent in the email body.
+
+---
+
 # Google Cloud Function
 
 ```java
