@@ -6,7 +6,6 @@ repo:
   repo: JavaNotes.wiki
   autoclean: false  
 ---
-test
 # Hibernate
 
 ## Accessing
