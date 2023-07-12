@@ -1,11 +1,12 @@
 ---
-title: Hibernate  
+title: Hibernate
 category: JavaNotes.wiki/Hibernate
-share: true  
-repo:  
+share: true
+repo:
   repo: JavaNotes.wiki
   autoclean: false  
 ---
+
 # Hibernate
 
 ## Accessing
