@@ -1,4 +1,3 @@
-
 JPS - https://docs.oracle.com/en/java/javase/17/docs/specs/man/jps.html
 
 running java processes = jps -lV
@@ -8,6 +7,7 @@ running java processes = jps -lV
 ```bash
 jps | egrep -v (pgrep idea)
 ```
+
 #### Find apps running jvm, deliminate by first space, return the field1 (PID), kill all -
 
 ```bash
