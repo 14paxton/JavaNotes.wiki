@@ -257,7 +257,6 @@ function sendEmail(to, subject, body) {
 }
 ```
 
-
 ```java
 package org.Test19;
 
@@ -278,7 +277,7 @@ class Mailer {
 
         //get Session
         Session session = Session.getDefaultInstance(props, new Authenticator() {
-            protected PasswordAuthentication getPasswordAuthentication() {
+            private PasswordAuthentication getPasswordAuthentication() {
                 return new PasswordAuthentication(from, password);
             }
         });
@@ -326,10 +325,10 @@ public class SendGridMailService {
 
     private final String SENDGRID_ENDPOINT = "mail/send";
     private final String HTML_TYPE = "text/html";
-    
-    private String fromEmailAddress;
-    private String fromName;
-    private SendGrid sendGrid;
+
+    private final String fromEmailAddress;
+    private final String fromName;
+    private final SendGrid sendGrid;
 
 
     public SendGridMailService(String sendGridAPIKey, String fromEmailAddress, String fromName) {
@@ -350,7 +349,7 @@ public class SendGridMailService {
     public void sendMailWithoutAttachment(List<String> toEmailsList, List<String> ccEmailsList, List<String> bccEmailsList, String subject, String body) {
         sendMail(toEmailsList, ccEmailsList, bccEmailsList, HTML_TYPE, subject, body, Optional.empty());
     }
-    
+
     /**
      * Method to send mail with an attachment.
      *
@@ -364,7 +363,7 @@ public class SendGridMailService {
     public void sendMailWithAttachment(List<String> toEmailsList, List<String> ccEmailsList, List<String> bccEmailsList, String subject, String body, Optional<Attachments> attachment) {
         sendMail(toEmailsList, ccEmailsList, bccEmailsList, HTML_TYPE, subject, body, attachment);
     }
-    
+
     /**
      * Method to send mail with attachment if is present using send grid sdk.
      * Attaches attachment object if it present.
@@ -379,54 +378,54 @@ public class SendGridMailService {
      * @param attachment -- Holds the file content to be attached in the mail.
      */
     private void sendMail(List<String> toEmailsList, List<String> ccEmailsList, List<String> bccEmailsList, String contentType,
-                                String subject, String body, Optional<Attachments> attachment) {
+                          String subject, String body, Optional<Attachments> attachment) {
         try {
-          if(Objects.isNull(toEmailsList) || toEmailsList.size() == 0)
-            return;
-          Email fromEmail = new Email(fromEmailAddress, fromName);
-          Content bodyContent = new Content(contentType, body);
-          Mail mail = new Mail();
-          mail.setFrom(fromEmail);
-          mail.setSubject(subject);
-          mail.addContent(bodyContent);
-          Personalization personalization = new Personalization();
-          //add to email addresses
-          toEmailsList.forEach(toAddress -> {
-              Email toEmail = new Email(toAddress);
-              personalization.addTo(toEmail);
-          });
-          //add cc email addresses
-          if(Objects.nonNull(ccEmailsList) && ccEmailsList.size() > 0){
-              ccEmailsList.forEach(ccAddress -> {
-                  Email ccEmail = new Email(ccAddress);
-                  personalization.addCc(ccEmail);
-              });
-          }
-          //add bcc email addresses
-          if(Objects.nonNull(bccEmailsList) && bccEmailsList.size() > 0){
-              bccEmailsList.forEach(bccAddress -> {
-                  Email bccEmail = new Email(bccAddress);
-                  personalization.addBcc(bccEmail);
-              });
-          }
-          mail.addPersonalization(personalization);
-  
-          //Add an attachment if it is present
-          attachment.ifPresent(mail::addAttachments);
-  
-          Request request = new Request();
-          request.setMethod(Method.POST);
-          request.setEndpoint(SENDGRID_ENDPOINT);
-          request.setBody(mail.build());
-          Response response = sendGrid.api(request);
-          System.out.println("Email Sent: response status code:"  + response.getStatusCode());
-          System.out.println("Email Sent: response status body:" + response.getBody());
-        } catch(Exception ex) {
+            if (Objects.isNull(toEmailsList) || toEmailsList.size() == 0)
+                return;
+            Email fromEmail = new Email(fromEmailAddress, fromName);
+            Content bodyContent = new Content(contentType, body);
+            Mail mail = new Mail();
+            mail.setFrom(fromEmail);
+            mail.setSubject(subject);
+            mail.addContent(bodyContent);
+            Personalization personalization = new Personalization();
+            //add to email addresses
+            toEmailsList.forEach(toAddress -> {
+                Email toEmail = new Email(toAddress);
+                personalization.addTo(toEmail);
+            });
+            //add cc email addresses
+            if (Objects.nonNull(ccEmailsList) && ccEmailsList.size() > 0) {
+                ccEmailsList.forEach(ccAddress -> {
+                    Email ccEmail = new Email(ccAddress);
+                    personalization.addCc(ccEmail);
+                });
+            }
+            //add bcc email addresses
+            if (Objects.nonNull(bccEmailsList) && bccEmailsList.size() > 0) {
+                bccEmailsList.forEach(bccAddress -> {
+                    Email bccEmail = new Email(bccAddress);
+                    personalization.addBcc(bccEmail);
+                });
+            }
+            mail.addPersonalization(personalization);
+
+            //Add an attachment if it is present
+            attachment.ifPresent(mail::addAttachments);
+
+            Request request = new Request();
+            request.setMethod(Method.POST);
+            request.setEndpoint(SENDGRID_ENDPOINT);
+            request.setBody(mail.build());
+            Response response = sendGrid.api(request);
+            System.out.println("Email Sent: response status code:" + response.getStatusCode());
+            System.out.println("Email Sent: response status body:" + response.getBody());
+        } catch (Exception ex) {
             System.err.println("Error in sending email->" + ex.getLocalizedMessage());
             ex.printStackTrace();
         }
     }
-    
+
     /**
      * Method to convert file into send grid specific attachment object.
      *
@@ -436,7 +435,7 @@ public class SendGridMailService {
      */
     public Optional<Attachments> convertPathToAttachment(Path filePath, String attachmentFileType) {
         try {
-            if(!filePath.toFile().exists()) {
+            if (!filePath.toFile().exists()) {
                 return Optional.empty();
             }
             Attachments attachment = new Attachments();
