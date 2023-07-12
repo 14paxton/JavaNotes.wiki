@@ -1,3 +1,12 @@
+---
+title: Hibernate  
+category: JavaNotes.wiki/Hibernate
+share: true  
+repo:  
+  repo: JavaNotes.wiki
+  autoclean: false  
+---
+test
 # Hibernate
 ## Accessing
 ```
